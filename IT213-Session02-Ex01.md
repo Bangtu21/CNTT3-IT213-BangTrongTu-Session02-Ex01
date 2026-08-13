@@ -1,0 +1,5 @@
+- Phương án B là lựa chọn tối ưu nhất vì sử dụng đúng cơ chế Spring Profiles để tách riêng cấu hình theo từng môi trường local và cloud, giúp cấu hình được đóng gói, dễ bảo trì và chuyển đổi môi trường mà không cần sửa code Java.
+
+- Phương án A có nhược điểm là gộp cấu hình Ollama và OpenRouter vào cùng một file, khiến cả hai provider có thể được cấu hình/nạp đồng thời, có nguy cơ xảy ra conflict khi Spring phải lựa chọn ChatModel bean và làm mất tính đóng gói theo môi trường.
+
+- Phương án C không sử dụng Spring Profiles và tự định nghĩa các property như spring.ai.active-model-type, spring.ai.ollama.url, spring.ai.openai.url mà Spring AI không tự hiểu theo cách mong muốn. Muốn property active-model-type có tác dụng phải viết thêm logic Java, trái với yêu cầu đề bài. Vì vậy B là phương án đúng và tối ưu nhất.
